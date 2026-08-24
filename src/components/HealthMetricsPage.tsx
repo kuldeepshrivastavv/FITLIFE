@@ -122,13 +122,13 @@ export default function HealthMetricsPage({ onBackToHome, initialName = 'Fitness
 
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] text-white font-sans relative overflow-hidden flex flex-col justify-between p-4 sm:p-8">
+    <div className="min-h-screen bg-[#0a0a0f] text-white font-sans relative overflow-hidden flex flex-col justify-between p-4 sm:p-8 pt-safe pb-safe">
       {/* Glow background effects */}
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-[#E85B48]/10 blur-[150px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#E85B48]/10 blur-[150px] rounded-full pointer-events-none"></div>
 
       {/* Top Header */}
-      <header className="w-full max-w-6xl mx-auto flex items-center justify-between py-4 z-20">
+      <header className="w-full max-w-6xl mx-auto flex items-center justify-between py-4 header-safe-top z-20">
         <button 
           onClick={onBackToHome}
           className="flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-white transition-colors bg-white/5 border border-white/10 px-4 py-2 rounded-full"

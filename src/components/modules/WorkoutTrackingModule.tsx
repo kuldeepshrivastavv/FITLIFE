@@ -562,7 +562,7 @@ export default function WorkoutTrackingModule({ healthData }: WorkoutTrackingMod
       {/* DYNAMIC SET-BY-SET ADD EXERCISE MODAL FORM */}
       {/* ========================================================================= */}
       {showAddForm && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 modal-safe-top">
           <div className="bg-[#171722] border border-white/15 w-[95%] sm:w-full max-w-xl rounded-3xl p-4 sm:p-8 shadow-2xl space-y-5 animate-fadeIn max-h-[90vh] overflow-y-auto">
             
             {/* Modal Header */}

@@ -20,30 +20,30 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="features" className="w-full bg-white px-6 md:px-12 lg:px-24 py-20">
+    <section id="features" className="w-full bg-white px-4 sm:px-6 md:px-12 lg:px-24 py-12 sm:py-16 md:py-20 overflow-hidden">
 
-      <div className="flex flex-col md:flex-row justify-between items-end mb-12">
-        <div className="space-y-4">
-          <div className="flex items-center gap-2 text-[#E85B48] font-medium text-sm">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 sm:mb-12">
+        <div className="space-y-3 sm:space-y-4">
+          <div className="flex items-center gap-2 text-[#E85B48] font-medium text-xs sm:text-sm">
             <span className="w-8 h-px bg-[#E85B48]"></span>
             Our Features
           </div>
-          <h2 className="text-4xl font-bold text-gray-900">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900">
             Bring Your Fitness Ideas To Life
           </h2>
-          <p className="text-gray-500 text-sm max-w-md">
+          <p className="text-gray-500 text-xs sm:text-sm max-w-md">
             Build Better Habits. See Real Progress.
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 sm:gap-10">
         {services.map((srv, i) => (
           <div key={i} className={`flex flex-col ${i === 1 ? 'md:-mt-8' : ''}`}>
-             <img src={srv.img} alt={srv.title} className="w-full h-80 object-cover grayscale hover:grayscale-0 transition-all duration-500" />
-             <div className="bg-white p-6 shadow-sm border border-gray-100 -mt-8 mx-4 relative z-10">
-               <h3 className="text-xl font-bold text-gray-900 mb-2">{srv.title}</h3>
-               <p className="text-gray-500 text-sm">{srv.desc}</p>
+             <img src={srv.img} alt={srv.title} className="w-full h-64 sm:h-80 object-cover grayscale hover:grayscale-0 transition-all duration-500 rounded-xl" />
+             <div className="bg-white p-5 sm:p-6 shadow-sm border border-gray-100 -mt-8 mx-3 sm:mx-4 relative z-10 rounded-xl">
+               <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">{srv.title}</h3>
+               <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">{srv.desc}</p>
              </div>
           </div>
         ))}

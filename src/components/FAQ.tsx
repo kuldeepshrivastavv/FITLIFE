@@ -32,27 +32,29 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="w-full bg-white px-6 md:px-12 lg:px-24 py-24 text-center">
+    <section id="faq" className="w-full bg-white px-4 sm:px-6 md:px-12 lg:px-24 py-12 sm:py-16 md:py-24 text-center overflow-hidden">
 
-      <div className="flex items-center justify-center gap-2 text-[#E85B48] font-medium text-sm mb-4">
+      <div className="flex items-center justify-center gap-2 text-[#E85B48] font-medium text-xs sm:text-sm mb-3 sm:mb-4">
         <span className="w-8 h-px bg-[#E85B48]"></span>
         FAQ
         <span className="w-8 h-px bg-[#E85B48]"></span>
       </div>
-      <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-12">Frequently Asked Questions</h2>
+      <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-8 sm:mb-12">Frequently Asked Questions</h2>
 
-      <div className="max-w-3xl mx-auto text-left space-y-4">
+      <div className="max-w-3xl mx-auto text-left space-y-3 sm:space-y-4">
         {faqs.map((faq, i) => (
-          <div key={i} className="border-b border-gray-200 pb-4">
+          <div key={i} className="border-b border-gray-200 pb-3 sm:pb-4">
             <button 
-              className="w-full flex justify-between items-center py-4 text-left font-medium text-gray-900 hover:text-[#E85B48] transition-colors"
+              className="w-full flex justify-between items-center py-3 sm:py-4 text-left font-medium text-gray-900 hover:text-[#E85B48] transition-colors gap-3"
               onClick={() => setOpenIndex(i === openIndex ? -1 : i)}
             >
-              <span>{faq.q}</span>
-              {i === openIndex ? <Minus size={16} className="text-[#E85B48]" /> : <Plus size={16} className="text-gray-400" />}
+              <span className="text-sm sm:text-base font-semibold pr-2">{faq.q}</span>
+              <span className="shrink-0">
+                {i === openIndex ? <Minus size={16} className="text-[#E85B48]" /> : <Plus size={16} className="text-gray-400" />}
+              </span>
             </button>
             {i === openIndex && (
-              <div className="text-sm text-gray-500 pb-4 pr-8">
+              <div className="text-xs sm:text-sm text-gray-500 pb-3 sm:pb-4 pr-2 sm:pr-8 leading-relaxed">
                 {faq.a}
               </div>
             )}

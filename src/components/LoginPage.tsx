@@ -153,12 +153,12 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialMode = 
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] flex flex-col justify-between items-center p-4 sm:p-6 font-sans relative overflow-hidden text-white">
+    <div className="min-h-screen bg-[#0a0a0f] flex flex-col justify-between items-center p-4 sm:p-6 pt-safe pb-safe font-sans relative overflow-hidden text-white">
       {/* Background Ambient Glow */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#E85B48]/15 blur-[140px] rounded-full pointer-events-none"></div>
 
       {/* Top Header Bar */}
-      <header className="w-full max-w-5xl flex items-center justify-between py-4 z-20">
+      <header className="w-full max-w-5xl flex items-center justify-between py-4 header-safe-top z-20">
         <button 
           onClick={onBackToHome}
           className="flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-white transition-colors bg-white/5 border border-white/10 px-4 py-2 rounded-full"

@@ -19,7 +19,7 @@ interface LandingPageProps {
 
 export default function LandingPage({ onOpenAuth, onOpenMetrics, userEmail, onLogout }: LandingPageProps) {
   return (
-    <div className="w-full min-h-screen bg-white">
+    <div className="w-full max-w-full min-h-screen bg-white overflow-x-hidden">
       <Navbar onOpenAuth={onOpenAuth} onOpenMetrics={onOpenMetrics} userEmail={userEmail} onLogout={onLogout} />
 
       <main>

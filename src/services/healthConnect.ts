@@ -14,8 +14,7 @@ export interface StepReadResult {
 }
 
 /**
- * Checks whether Android Health Connect is available on the current device.
- * Safe to call in web/non-Android environments.
+ * Check whether Health Connect can be used.
  */
 export async function checkHealthConnectAvailability(): Promise<HealthConnectStatus> {
   const platform = Capacitor.getPlatform();
@@ -25,78 +24,139 @@ export async function checkHealthConnectAvailability(): Promise<HealthConnectSta
     return {
       available: false,
       platform,
-      reason: `Health Connect is only supported on Android native devices (current environment: ${platform} ${isNative ? 'native' : 'web'}).`
+      reason:
+        'Health Connect is only supported on Android native devices.'
     };
   }
 
-  try {
-    return {
-      available: true,
-      platform: 'android',
-      reason: 'Health Connect plugin initialized on Android.'
-    };
-  } catch (error: any) {
-    console.error('❌ [HealthConnect Service]: Availability check error:', error);
-    return {
-      available: false,
-      platform: 'android',
-      reason: error?.message || 'Health Connect is not available on this device.'
-    };
-  }
+  return {
+    available: true,
+    platform: 'android',
+    reason: 'Health Connect plugin is available.'
+  };
 }
 
 /**
- * Explicitly requests permission to READ step-count data from Health Connect.
- * Does NOT request write permissions.
+ * Request permission to READ step data.
  */
 export async function requestStepPermission(): Promise<boolean> {
   const status = await checkHealthConnectAvailability();
+
   if (!status.available) {
-    console.warn('⚠️ [HealthConnect Service]: Cannot request permissions on non-Android native platform.');
+    console.warn(
+      '⚠️ Health Connect unavailable:',
+      status.reason
+    );
     return false;
   }
 
   try {
-    console.log('🔄 [HealthConnect Service]: Requesting READ_STEPS permission...');
+    console.log(
+      '🔄 Requesting Health Connect STEP read permission...'
+    );
+
     await HealthFitness.requestHealthPermissions({
-      customPermissions: JSON.stringify([{ Variable: 'STEPS', AccessType: 'READ' }]),
-      allVariables: JSON.stringify({ IsActive: false, AccessType: 'READ' }),
-      fitnessVariables: JSON.stringify({ IsActive: true, AccessType: 'READ' }),
-      healthVariables: JSON.stringify({ IsActive: false, AccessType: 'READ' }),
-      profileVariables: JSON.stringify({ IsActive: false, AccessType: 'READ' }),
-      workoutVariables: JSON.stringify({ IsActive: false, AccessType: 'READ' })
+      customPermissions: JSON.stringify([
+        {
+          Variable: 'STEPS',
+          AccessType: 'READ'
+        }
+      ]),
+
+      allVariables: JSON.stringify({
+        IsActive: false,
+        AccessType: 'READ'
+      }),
+
+      fitnessVariables: JSON.stringify({
+        IsActive: true,
+        AccessType: 'READ'
+      }),
+
+      healthVariables: JSON.stringify({
+        IsActive: false,
+        AccessType: 'READ'
+      }),
+
+      profileVariables: JSON.stringify({
+        IsActive: false,
+        AccessType: 'READ'
+      }),
+
+      workoutVariables: JSON.stringify({
+        IsActive: false,
+        AccessType: 'READ'
+      })
     });
-    console.log('✅ [HealthConnect Service]: Step permission request completed.');
+
+    console.log(
+      '✅ Health Connect permission request finished.'
+    );
+
     return true;
   } catch (error: any) {
-    console.error('❌ [HealthConnect Service]: Permission request failed:', error);
+    console.error(
+      '❌ Health Connect permission request failed:',
+      error
+    );
+
     return false;
   }
 }
 
 /**
- * Reads today's total aggregate step count from Android Health Connect.
- * Uses today's local date range (00:00:00 to current time).
+ * Read today's total steps from Health Connect.
  */
 export async function readTodaySteps(): Promise<StepReadResult> {
   const status = await checkHealthConnectAvailability();
+
   if (!status.available) {
     return {
       steps: 0,
       success: false,
-      error: status.reason || 'Health Connect is not available.'
+      error:
+        status.reason ||
+        'Health Connect is not available.'
     };
   }
 
   try {
-    const isoDate = (d: Date) => d.toISOString().split('.')[0] + 'Z';
     const now = new Date();
-    const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
+
+    /**
+     * Start of today in local device time.
+     */
+    const startOfDay = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+      0,
+      0,
+      0,
+      0
+    );
+
+    /**
+     * Convert Date to ISO format.
+     */
+    const toISO = (date: Date) => {
+      return date.toISOString().split('.')[0] + 'Z';
+    };
+
+    const startDate = toISO(startOfDay);
+    const endDate = toISO(now);
+
+    console.log(
+      '🔄 Reading Health Connect steps:',
+      startDate,
+      '→',
+      endDate
+    );
 
     const queryParams = {
       Variable: 'STEPS',
-      StartDate: isoDate(startOfDay),
-      EndDate: isoDate(now),
+      StartDate: startDate,
+      EndDate: endDate,
       TimeUnit: 'DAY',
       OperationType: 'SUM',
       TimeUnitLength: 1,
@@ -104,66 +164,163 @@ export async function readTodaySteps(): Promise<StepReadResult> {
       AdvancedQueryResultType: 'RAW_DATA'
     };
 
-    console.log('🔄 [HealthConnect Service]: Fetching today steps range:', queryParams.StartDate, 'to', queryParams.EndDate);
-
-    const { results } = await HealthFitness.getData({
+    const response = await HealthFitness.getData({
       parameters: JSON.stringify(queryParams)
     });
 
-    console.log('📊 [HealthConnect Service] Raw results string:', results);
+    console.log(
+      '📊 Raw Health Connect response:',
+      response?.results
+    );
+
+    if (!response?.results) {
+      return {
+        steps: 0,
+        success: true
+      };
+    }
+
+    let parsedResults: any;
+
+    try {
+      parsedResults =
+        typeof response.results === 'string'
+          ? JSON.parse(response.results)
+          : response.results;
+    } catch (parseError) {
+      console.error(
+        '❌ Failed to parse Health Connect response:',
+        parseError
+      );
+
+      return {
+        steps: 0,
+        success: false,
+        error: 'Invalid response from Health Connect.'
+      };
+    }
+
+    console.log(
+      '📊 Parsed Health Connect data:',
+      JSON.stringify(parsedResults, null, 2)
+    );
+
+    /**
+     * Extract numeric value from different possible
+     * response structures.
+     */
+    const extractValue = (obj: any): number => {
+      if (typeof obj === 'number') {
+        return obj;
+      }
+
+      if (typeof obj === 'string') {
+        const value = Number(obj);
+        return Number.isFinite(value) ? value : 0;
+      }
+
+      if (!obj || typeof obj !== 'object') {
+        return 0;
+      }
+
+      const possibleValues = [
+        obj.value,
+        obj.val,
+        obj.valueSum,
+        obj.steps,
+        obj.count,
+        obj.total,
+        obj.sum,
+        obj.amount
+      ];
+
+      for (const value of possibleValues) {
+        if (typeof value === 'number') {
+          return value;
+        }
+
+        if (typeof value === 'string') {
+          const parsed = Number(value);
+
+          if (Number.isFinite(parsed)) {
+            return parsed;
+          }
+        }
+      }
+
+      return 0;
+    };
 
     let totalSteps = 0;
 
-    if (results) {
-      const parsedResults = JSON.parse(results);
-      console.log('📊 [HealthConnect Service] Parsed results:', JSON.stringify(parsedResults, null, 2));
+    /**
+     * Case 1: response is an array.
+     */
+    if (Array.isArray(parsedResults)) {
+      for (const item of parsedResults) {
+        totalSteps += extractValue(item);
 
-      const extractValue = (obj: any): number => {
-        if (typeof obj === 'number') return obj;
-        if (!obj || typeof obj !== 'object') return 0;
-
-        const val = obj.value ?? obj.val ?? obj.valueSum ?? obj.steps ?? obj.count ?? obj.total ?? obj.sum ?? obj.amount ?? 0;
-        if (typeof val === 'number') return val;
-        if (typeof val === 'string') {
-          const parsed = parseFloat(val);
-          return isNaN(parsed) ? 0 : parsed;
-        }
-        return 0;
-      };
-
-      if (Array.isArray(parsedResults)) {
-        for (const item of parsedResults) {
-          totalSteps += extractValue(item);
-          if (Array.isArray(item.values)) {
-            for (const v of item.values) {
-              totalSteps += extractValue(v);
-            }
-          }
-        }
-      } else if (typeof parsedResults === 'object' && parsedResults !== null) {
-        totalSteps = extractValue(parsedResults);
-        if (Array.isArray((parsedResults as any).results)) {
-          for (const item of (parsedResults as any).results) {
-            totalSteps += extractValue(item);
+        if (Array.isArray(item?.values)) {
+          for (const value of item.values) {
+            totalSteps += extractValue(value);
           }
         }
       }
     }
 
-    const finalSteps = Math.max(0, Math.round(totalSteps));
-    console.log(`✅ [HealthConnect Service]: Successfully fetched today's steps: ${finalSteps}`);
+    /**
+     * Case 2: response is an object.
+     */
+    else if (
+      typeof parsedResults === 'object' &&
+      parsedResults !== null
+    ) {
+      totalSteps += extractValue(parsedResults);
+
+      if (Array.isArray(parsedResults.results)) {
+        for (const item of parsedResults.results) {
+          totalSteps += extractValue(item);
+        }
+      }
+
+      if (Array.isArray(parsedResults.data)) {
+        for (const item of parsedResults.data) {
+          totalSteps += extractValue(item);
+        }
+      }
+
+      if (Array.isArray(parsedResults.values)) {
+        for (const item of parsedResults.values) {
+          totalSteps += extractValue(item);
+        }
+      }
+    }
+
+    const finalSteps = Math.max(
+      0,
+      Math.round(totalSteps)
+    );
+
+    console.log(
+      `✅ Today's Health Connect steps: ${finalSteps}`
+    );
 
     return {
       steps: finalSteps,
       success: true
     };
-
   } catch (error: any) {
-    console.error('❌ [HealthConnect Service]: Failed to read today steps:', error);
+    console.error(
+      '❌ Failed to read steps from Health Connect:',
+      error
+    );
+
     return {
       steps: 0,
       success: false,
-      error: error?.message || 'Failed to read steps from Health Connect.'
+      error:
+        error?.message ||
+        'Failed to read steps from Health Connect.'
     };
   }
 }

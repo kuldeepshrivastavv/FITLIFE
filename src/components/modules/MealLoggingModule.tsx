@@ -430,7 +430,7 @@ export default function MealLoggingModule({ healthData }: MealLoggingModuleProps
 
       {/* Streak Info Modal */}
       {showStreakModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 modal-safe-top">
           <div className="bg-[#171722] border border-white/15 w-full max-w-md rounded-3xl p-6 shadow-2xl space-y-4 animate-fadeIn">
             <div className="flex justify-between items-center border-b border-white/10 pb-3">
               <div className="flex items-center gap-2">
@@ -1116,7 +1116,7 @@ export default function MealLoggingModule({ healthData }: MealLoggingModuleProps
       {/* MODAL: ADD FOOD ITEM (Preset Database + Custom Entry) */}
       {/* ========================================================================= */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 modal-safe-top">
           <div className="bg-[#171720] border border-white/10 w-full max-w-xl rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
             
             <div className="flex justify-between items-center border-b border-white/10 pb-4">

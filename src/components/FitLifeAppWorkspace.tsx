@@ -167,7 +167,7 @@ export default function FitLifeAppWorkspace({
       {/* ========================================================================= */}
       {/* FLOATING MOBILE BOTTOM NAVIGATION BAR */}
       {/* ========================================================================= */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#16161c]/95 backdrop-blur-xl border-t border-white/10 px-2 py-2 flex items-center justify-around shadow-2xl max-w-full">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#16161c]/95 backdrop-blur-xl border-t border-white/10 px-2 py-2 pb-safe flex items-center justify-around shadow-2xl max-w-full">
         <button
           onClick={() => setActiveTab('dashboard')}
           className={`flex flex-col items-center justify-center p-2 rounded-xl transition-all ${
@@ -220,12 +220,12 @@ export default function FitLifeAppWorkspace({
       {/* ========================================================================= */}
       {/* MAIN CONTAINER CONTENT AREA */}
       {/* ========================================================================= */}
-      <div className="flex-1 ml-0 md:ml-24 min-h-screen z-10 flex flex-col p-3 sm:p-8 pb-24 md:pb-8 max-w-full overflow-x-hidden">
+      <div className="flex-1 ml-0 md:ml-24 min-h-screen z-10 flex flex-col p-3 sm:p-8 pt-safe pb-28 md:pb-8 max-w-full overflow-x-hidden">
         
         {/* ========================================================================= */}
         {/* MINIMALIST WORKSPACE HEADER */}
         {/* ========================================================================= */}
-        <header className="flex items-center justify-between gap-2 sm:gap-4 mb-6 sm:mb-8 bg-[#121218]/90 backdrop-blur-xl border border-white/10 px-3 sm:px-5 py-2.5 sm:py-3 rounded-2xl shadow-2xl">
+        <header className="flex items-center justify-between gap-2 sm:gap-4 mb-6 sm:mb-8 bg-[#121218]/90 backdrop-blur-xl border border-white/10 px-3 sm:px-5 py-2.5 sm:py-3 rounded-2xl shadow-2xl header-safe-top">
           
           {/* Left Corner: Brand Logo / Exit Icon on mobile */}
           <div className="flex items-center gap-2">
@@ -275,7 +275,7 @@ export default function FitLifeAppWorkspace({
         {/* SECTION SELECTOR DROPDOWN / MODAL MENU */}
         {/* ========================================================================= */}
         {isMenuOpen && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-start justify-start pt-20 pl-4 md:pl-24 pr-4">
+          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-start justify-start modal-safe-top pt-20 pl-4 md:pl-24 pr-4">
             
             <div className="bg-[#171722] border border-white/15 w-full max-w-md rounded-3xl p-4 sm:p-6 shadow-2xl space-y-4 animate-fadeIn">
               
