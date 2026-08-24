@@ -17,3 +17,6 @@ android/capacitor-cordova-android-plugins/build/
 *.jks
 *.keystore
 android/local.properties
+android/app/fitlife-release.jks
+*.jks
+*.keystore
