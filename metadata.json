@@ -1,0 +1,6 @@
+{
+  "name": "Border Fitness Landing Page",
+  "description": "A responsive fitness and gym landing page based on a design reference.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

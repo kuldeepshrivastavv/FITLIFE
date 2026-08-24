@@ -1,0 +1,63 @@
+import React from 'react';
+
+interface HeroProps {
+  onOpenAuth?: (mode?: 'signin' | 'signup') => void;
+}
+
+export default function Hero({ onOpenAuth }: HeroProps) {
+  return (
+    <section id="home" className="w-full bg-[#0a0a0f] text-white px-6 md:px-12 lg:px-24 py-16 md:py-24 flex flex-col md:flex-row items-center justify-between">
+
+      <div className="w-full md:w-1/2 space-y-6">
+        <h1 className="text-5xl md:text-6xl font-bold leading-tight">
+          Transform Your<br />Fitness Into Shape
+        </h1>
+        <p className="text-gray-400 max-w-md text-sm leading-relaxed">
+          Track your calories, workouts, hydration, mood, and progress — all in one simple fitness companion.
+        </p>
+
+        <div className="pt-2 flex flex-wrap gap-4">
+          <button 
+            onClick={() => onOpenAuth?.('signup')}
+            className="bg-[#E85B48] text-white px-8 py-3.5 rounded-lg font-bold text-sm hover:bg-orange-600 transition-colors shadow-lg shadow-[#E85B48]/25 flex items-center gap-2"
+          >
+            Start Your Journey Free &rarr;
+          </button>
+        </div>
+
+        
+        <div className="pt-8 flex flex-col sm:flex-row items-start gap-8">
+          <div className="relative">
+            <div className="w-48 h-48 rounded-full border border-gray-700 flex items-center justify-center overflow-hidden bg-gray-900">
+               {/* Placeholder for Dumbbell Image */}
+               <div className="w-32 h-32 bg-gray-800 rounded-full flex items-center justify-center text-xs text-gray-500">Dumbbell</div>
+            </div>
+          </div>
+          <div className="space-y-4">
+             <div className="flex items-center gap-3">
+                <div className="w-2 h-2 bg-[#E85B48] rounded-full"></div>
+                <span className="text-sm font-medium">Steps Tracking</span>
+             </div>
+             <div className="flex items-center gap-3">
+                <div className="w-2 h-2 bg-[#E85B48] rounded-full"></div>
+                <span className="text-sm font-medium">Meal Logs</span>
+             </div>
+             <div className="flex items-center gap-3">
+                <div className="w-2 h-2 bg-[#E85B48] rounded-full"></div>
+                <span className="text-sm font-medium">Workout Tracking</span>
+             </div>
+          </div>
+        </div>
+      </div>
+      
+      <div className="w-full md:w-1/2 mt-12 md:mt-0 flex justify-center md:justify-end relative">
+         <div className="w-72 h-[450px] bg-gray-800 relative z-10">
+            {/* Placeholder for Hero Trainer Image */}
+            <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?q=80&w=2070&auto=format&fit=crop" alt="Trainer" className="w-full h-full object-cover opacity-80" />
+         </div>
+         {/* Decorative element */}
+         <div className="absolute top-10 right-10 w-24 h-24 border border-[#E85B48] opacity-20 -z-0"></div>
+      </div>
+    </section>
+  );
+}

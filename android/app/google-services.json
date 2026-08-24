@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "385981522907",
+    "project_id": "fitlife-150b7",
+    "storage_bucket": "fitlife-150b7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:385981522907:android:5b5a7fea835b35c41a7dfe",
+        "android_client_info": {
+          "package_name": "com.fitlife.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "385981522907-5ueovojh2b9kq7d9a0013aadkog33h8s.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fitlife.app",
+            "certificate_hash": "8b3f6421261a935ebcff397fe20e31d7253c22eb"
+          }
+        },
+        {
+          "client_id": "385981522907-cik3l0ic8hrdpe7io0nfn2vokbbsgbge.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAf8597QqlCLqKoN5NAsxBuKyfsNXwm9G8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "385981522907-cik3l0ic8hrdpe7io0nfn2vokbbsgbge.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
