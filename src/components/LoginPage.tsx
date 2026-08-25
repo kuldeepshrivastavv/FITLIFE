@@ -172,15 +172,16 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialMode = 
       <div className="relative z-10 w-full max-w-[900px] min-h-0 md:min-h-[560px] bg-[#121218] border border-white/10 rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden shadow-2xl flex flex-col md:flex-row my-auto">
         
         {/* Left Side: Battle Ropes / Fitness Hero Visual */}
-        <div className="w-full md:w-1/2 relative min-h-[160px] sm:min-h-[220px] md:min-h-full flex items-end p-5 sm:p-8 overflow-hidden">
+        <div className={`w-full md:w-1/2 relative min-h-[160px] sm:min-h-[220px] md:min-h-full flex ${Capacitor.isNativePlatform() ? 'items-end' : 'items-start pt-6 sm:pt-8'} p-5 sm:p-8 overflow-hidden`}>
           <img 
             src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?q=80&w=2069&auto=format&fit=crop" 
             alt="Gym Battle Ropes" 
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
           {/* Overlay Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#121218] via-[#121218]/40 to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#121218]"></div>
+          <div className={`absolute inset-0 bg-gradient-to-${Capacitor.isNativePlatform() ? 't' : 'b'} from-[#121218] via-[#121218]/40 to-transparent md:bg-gradient-to-r md:from-transparent md:to-[#121218]`}></div>
           <div className="absolute inset-0 bg-gradient-to-r from-[#E85B48]/30 via-[#E85B48]/10 to-transparent mix-blend-screen pointer-events-none"></div>
+
           
           <div className="relative z-10 space-y-2">
             <span className="bg-[#E85B48] text-white text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full inline-block">

@@ -3,7 +3,9 @@ import {
   Home, User, Utensils, Dumbbell, LogOut, ArrowLeft, Menu, X, 
   LayoutDashboard, Check, ChevronRight 
 } from 'lucide-react';
+import { Capacitor } from '@capacitor/core';
 import { HealthData } from './HealthMetricsPage';
+
 import ProfileModule from './modules/ProfileModule';
 import DashboardModule from './modules/DashboardModule';
 import MealLoggingModule from './modules/MealLoggingModule';
@@ -228,16 +230,19 @@ export default function FitLifeAppWorkspace({
         {/* ========================================================================= */}
         <header className="relative w-full flex items-center justify-between py-3 mb-6 header-safe-top z-20">
           
-          {/* Left Side: FITLIFE Logo */}
+          {/* Left Side: FITLIFE Logo (Native App Only) */}
           <div className="flex items-center gap-2">
-            <div 
-              onClick={onBackToLanding}
-              className="w-8 h-8 rounded-xl bg-white border border-white/20 flex items-center justify-center overflow-hidden p-0.5 shadow-md cursor-pointer active:scale-95 transition-transform"
-              title="FITLIFE"
-            >
-              <img src="/fitlife_logo.png" alt="FITLIFE Logo" className="w-full h-full object-contain" />
-            </div>
+            {Capacitor.isNativePlatform() && (
+              <div 
+                onClick={onBackToLanding}
+                className="w-8 h-8 rounded-xl bg-white border border-white/20 flex items-center justify-center overflow-hidden p-0.5 shadow-md cursor-pointer active:scale-95 transition-transform"
+                title="FITLIFE"
+              >
+                <img src="/fitlife_logo.png" alt="FITLIFE Logo" className="w-full h-full object-contain" />
+              </div>
+            )}
           </div>
+
 
           {/* Center: Current Page Name (Strictly Centered Horizontally) */}
           <div className="absolute left-1/2 -translate-x-1/2 pointer-events-none text-center">
