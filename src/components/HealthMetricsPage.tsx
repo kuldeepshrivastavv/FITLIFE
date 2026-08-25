@@ -131,18 +131,18 @@ export default function HealthMetricsPage({ onBackToHome, initialName = 'Fitness
 
       {/* Top Header */}
       <header className="relative w-full max-w-6xl mx-auto flex items-center justify-between py-4 header-safe-top z-20">
-        {/* Left Side: FITLIFE Logo (Native App Only) */}
+        {/* Left Side: FITLIFE Logo */}
         <div className="flex items-center gap-2">
-          {Capacitor.isNativePlatform() && (
-            <div 
-              onClick={onBackToHome}
-              className="w-8 h-8 rounded-xl bg-white border border-white/20 flex items-center justify-center overflow-hidden p-0.5 shadow-md cursor-pointer active:scale-95 transition-transform"
-              title="FITLIFE"
-            >
-              <img src="/fitlife_logo.png" alt="FITLIFE Logo" className="w-full h-full object-contain" />
-            </div>
-          )}
+          <div 
+            onClick={onBackToHome}
+            className={Capacitor.isNativePlatform() ? "w-8 h-8 rounded-xl bg-white border border-white/20 flex items-center justify-center overflow-hidden p-0.5 shadow-md cursor-pointer active:scale-95 transition-transform" : "w-8 h-8 rounded-xl bg-white border border-white/20 flex md:hidden items-center justify-center overflow-hidden p-0.5 shadow-md cursor-pointer active:scale-95 transition-transform"}
+            title="FITLIFE"
+          >
+            <img src="/fitlife_logo.png" alt="FITLIFE Logo" className="w-full h-full object-contain" />
+          </div>
         </div>
+
+
 
         {/* Center: Title (Strictly Centered Horizontally) */}
         <div className="absolute left-1/2 -translate-x-1/2 pointer-events-none text-center">
