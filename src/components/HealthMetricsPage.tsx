@@ -128,22 +128,37 @@ export default function HealthMetricsPage({ onBackToHome, initialName = 'Fitness
       <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-[#E85B48]/10 blur-[150px] rounded-full pointer-events-none"></div>
 
       {/* Top Header */}
-      <header className="w-full max-w-6xl mx-auto flex items-center justify-between py-4 header-safe-top z-20">
-        <button 
-          onClick={onBackToHome}
-          className="flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-white transition-colors bg-white/5 border border-white/10 px-4 py-2 rounded-full"
-        >
-          <ArrowLeft size={16} />
-          Back to Home
-        </button>
-
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-white border border-white/20 flex items-center justify-center p-0.5 overflow-hidden shadow-md">
-            <img src="/fitlife_logo.png" alt="FitLife Logo" className="w-full h-full object-contain" />
+      <header className="relative w-full max-w-6xl mx-auto flex items-center justify-between py-4 header-safe-top z-20">
+        {/* Left Side: FITLIFE Logo */}
+        <div className="flex items-center gap-2">
+          <div 
+            onClick={onBackToHome}
+            className="w-8 h-8 rounded-xl bg-white border border-white/20 flex items-center justify-center p-0.5 overflow-hidden shadow-md cursor-pointer active:scale-95 transition-transform"
+            title="FITLIFE"
+          >
+            <img src="/fitlife_logo.png" alt="FITLIFE Logo" className="w-full h-full object-contain" />
           </div>
-          <span className="text-xl font-bold tracking-wider text-white">FitLife</span>
+        </div>
+
+        {/* Center: Title (Strictly Centered Horizontally) */}
+        <div className="absolute left-1/2 -translate-x-1/2 pointer-events-none text-center">
+          <h1 className="text-xl sm:text-2xl font-black text-white tracking-wide truncate max-w-[200px] sm:max-w-none">
+            Health Metrics
+          </h1>
+        </div>
+
+        {/* Right Side: Profile Avatar */}
+        <div className="flex items-center gap-2">
+          <div 
+            onClick={onBackToHome}
+            className="w-9 h-9 rounded-full bg-[#E85B48] border border-white/20 flex items-center justify-center font-black text-white text-sm shadow-md cursor-pointer hover:opacity-90 active:scale-95 transition-all"
+            title="Profile"
+          >
+            {name ? name.charAt(0).toUpperCase() : 'U'}
+          </div>
         </div>
       </header>
+
 
       {/* Main Container */}
       <main className="w-full max-w-4xl mx-auto my-auto z-10 py-6">

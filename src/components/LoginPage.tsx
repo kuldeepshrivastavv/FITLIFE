@@ -158,22 +158,15 @@ export default function LoginPage({ onBackToHome, onLoginSuccess, initialMode = 
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#E85B48]/15 blur-[140px] rounded-full pointer-events-none"></div>
 
       {/* Top Header Bar */}
-      <header className="w-full max-w-5xl flex items-center justify-between py-4 header-safe-top z-20">
-        <button 
-          onClick={onBackToHome}
-          className="flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-white transition-colors bg-white/5 border border-white/10 px-4 py-2 rounded-full"
-        >
-          <ArrowLeft size={16} />
-          Back to FitLife
-        </button>
-
-        <div className="flex items-center gap-3 cursor-pointer" onClick={onBackToHome}>
+      <header className="w-full max-w-5xl flex items-center justify-center py-4 header-safe-top z-20">
+        <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-xl bg-white border border-white/20 flex items-center justify-center p-0.5 overflow-hidden shadow-md">
-            <img src="/fitlife_logo.png" alt="FitLife Logo" className="w-full h-full object-contain" />
+            <img src="/fitlife_logo.png" alt="FITLIFE Logo" className="w-full h-full object-contain" />
           </div>
-          <span className="text-xl font-bold tracking-wider text-white">FitLife</span>
+          <span className="text-xl font-bold tracking-wider text-white">FITLIFE</span>
         </div>
       </header>
+
 
       {/* Main Card Container */}
       <div className="relative z-10 w-full max-w-[900px] min-h-0 md:min-h-[560px] bg-[#121218] border border-white/10 rounded-[1.5rem] sm:rounded-[2rem] overflow-hidden shadow-2xl flex flex-col md:flex-row my-auto">

@@ -167,55 +167,56 @@ export default function FitLifeAppWorkspace({
       {/* ========================================================================= */}
       {/* FLOATING MOBILE BOTTOM NAVIGATION BAR */}
       {/* ========================================================================= */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#16161c]/95 backdrop-blur-xl border-t border-white/10 px-2 py-2 pb-safe flex items-center justify-around shadow-2xl max-w-full">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#16161c]/95 backdrop-blur-xl border-t border-white/10 px-3 py-1.5 pb-safe flex items-center justify-around shadow-2xl max-w-full">
         <button
           onClick={() => setActiveTab('dashboard')}
-          className={`flex flex-col items-center justify-center p-2 rounded-xl transition-all ${
-            activeTab === 'dashboard' ? 'text-[#E85B48] font-bold scale-105' : 'text-gray-400'
+          className={`flex flex-col items-center justify-center px-3 py-1.5 rounded-xl transition-all duration-150 active:scale-95 ${
+            activeTab === 'dashboard' ? 'text-[#E85B48] bg-[#E85B48]/10 font-bold' : 'text-gray-400 hover:text-white'
           }`}
         >
-          <Home size={20} />
-          <span className="text-[10px] mt-0.5">Home</span>
+          <Home size={20} className={activeTab === 'dashboard' ? 'stroke-[2.5]' : 'stroke-2'} />
+          <span className="text-[10px] mt-0.5 tracking-tight">Home</span>
         </button>
 
         <button
           onClick={() => setActiveTab('profile')}
-          className={`flex flex-col items-center justify-center p-2 rounded-xl transition-all ${
-            activeTab === 'profile' ? 'text-[#E85B48] font-bold scale-105' : 'text-gray-400'
+          className={`flex flex-col items-center justify-center px-3 py-1.5 rounded-xl transition-all duration-150 active:scale-95 ${
+            activeTab === 'profile' ? 'text-[#E85B48] bg-[#E85B48]/10 font-bold' : 'text-gray-400 hover:text-white'
           }`}
         >
-          <User size={20} />
-          <span className="text-[10px] mt-0.5">Profile</span>
+          <User size={20} className={activeTab === 'profile' ? 'stroke-[2.5]' : 'stroke-2'} />
+          <span className="text-[10px] mt-0.5 tracking-tight">Profile</span>
         </button>
 
         <button
           onClick={() => setActiveTab('workouts')}
-          className={`flex flex-col items-center justify-center p-2 rounded-xl transition-all ${
-            activeTab === 'workouts' ? 'text-[#E85B48] font-bold scale-105' : 'text-gray-400'
+          className={`flex flex-col items-center justify-center px-3 py-1.5 rounded-xl transition-all duration-150 active:scale-95 ${
+            activeTab === 'workouts' ? 'text-[#E85B48] bg-[#E85B48]/10 font-bold' : 'text-gray-400 hover:text-white'
           }`}
         >
-          <Dumbbell size={20} />
-          <span className="text-[10px] mt-0.5">Workouts</span>
+          <Dumbbell size={20} className={activeTab === 'workouts' ? 'stroke-[2.5]' : 'stroke-2'} />
+          <span className="text-[10px] mt-0.5 tracking-tight">Workouts</span>
         </button>
 
         <button
           onClick={() => setActiveTab('meals')}
-          className={`flex flex-col items-center justify-center p-2 rounded-xl transition-all ${
-            activeTab === 'meals' ? 'text-[#E85B48] font-bold scale-105' : 'text-gray-400'
+          className={`flex flex-col items-center justify-center px-3 py-1.5 rounded-xl transition-all duration-150 active:scale-95 ${
+            activeTab === 'meals' ? 'text-[#E85B48] bg-[#E85B48]/10 font-bold' : 'text-gray-400 hover:text-white'
           }`}
         >
-          <Utensils size={20} />
-          <span className="text-[10px] mt-0.5">Meals</span>
+          <Utensils size={20} className={activeTab === 'meals' ? 'stroke-[2.5]' : 'stroke-2'} />
+          <span className="text-[10px] mt-0.5 tracking-tight">Meals</span>
         </button>
 
         <button
           onClick={onBackToLanding}
-          className="flex flex-col items-center justify-center p-2 rounded-xl text-gray-400"
+          className="flex flex-col items-center justify-center px-3 py-1.5 rounded-xl text-gray-400 hover:text-white transition-all duration-150 active:scale-95"
         >
-          <ArrowLeft size={20} />
-          <span className="text-[10px] mt-0.5">Exit</span>
+          <ArrowLeft size={20} className="stroke-2" />
+          <span className="text-[10px] mt-0.5 tracking-tight">Exit</span>
         </button>
       </nav>
+
 
       {/* ========================================================================= */}
       {/* MAIN CONTAINER CONTENT AREA */}
@@ -223,53 +224,44 @@ export default function FitLifeAppWorkspace({
       <div className="flex-1 ml-0 md:ml-24 min-h-screen z-10 flex flex-col p-3 sm:p-8 pt-safe pb-28 md:pb-8 max-w-full overflow-x-hidden">
         
         {/* ========================================================================= */}
-        {/* MINIMALIST WORKSPACE HEADER */}
+        {/* GLOBAL APP HEADER */}
         {/* ========================================================================= */}
-        <header className="flex items-center justify-between gap-2 sm:gap-4 mb-6 sm:mb-8 bg-[#121218]/90 backdrop-blur-xl border border-white/10 px-3 sm:px-5 py-2.5 sm:py-3 rounded-2xl shadow-2xl header-safe-top">
+        <header className="relative w-full flex items-center justify-between py-3 mb-6 header-safe-top z-20">
           
-          {/* Left Corner: Brand Logo / Exit Icon on mobile */}
+          {/* Left Side: FITLIFE Logo */}
           <div className="flex items-center gap-2">
             <div 
               onClick={onBackToLanding}
-              className="w-8 h-8 md:hidden rounded-xl bg-white border border-white/20 flex items-center justify-center overflow-hidden p-0.5 cursor-pointer"
+              className="w-8 h-8 rounded-xl bg-white border border-white/20 flex items-center justify-center overflow-hidden p-0.5 shadow-md cursor-pointer active:scale-95 transition-transform"
+              title="FITLIFE"
             >
-              <img src="/fitlife_logo.png" alt="FitLife Logo" className="w-full h-full object-contain rounded-lg" />
+              <img src="/fitlife_logo.png" alt="FITLIFE Logo" className="w-full h-full object-contain" />
             </div>
           </div>
 
-          {/* Middle / Center: Active Section Name */}
-          <div className="flex items-center justify-center">
-            <h2 className="text-sm sm:text-lg font-extrabold text-white tracking-wide truncate max-w-[180px] sm:max-w-none">
-              {currentModule.label}
-            </h2>
+          {/* Center: Current Page Name (Strictly Centered Horizontally) */}
+          <div className="absolute left-1/2 -translate-x-1/2 pointer-events-none text-center">
+            <h1 className="text-xl sm:text-2xl font-black text-white tracking-wide truncate max-w-[200px] sm:max-w-none">
+              {activeTab === 'dashboard' && 'Dashboard'}
+              {activeTab === 'profile' && 'Profile'}
+              {activeTab === 'workouts' && 'Workouts'}
+              {activeTab === 'meals' && 'Meals'}
+            </h1>
           </div>
 
-          {/* Right Corner: User Profile Badge & Exit Logo */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            
-            {/* User Login Profile Badge */}
-            <div className="flex items-center gap-1.5 sm:gap-2 bg-white/5 border border-white/10 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl text-xs">
-              <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-[#E85B48] flex items-center justify-center font-extrabold text-white text-[10px] sm:text-xs">
-                {healthData.name ? healthData.name.charAt(0).toUpperCase() : 'U'}
-              </div>
-              <div className="text-left hidden xs:block sm:block">
-                <span className="font-bold text-white max-w-[80px] sm:max-w-[120px] truncate block leading-tight text-[11px] sm:text-xs">{healthData.name || 'User'}</span>
-                <span className="text-[8px] sm:text-[9px] text-gray-400 font-semibold block">Pro Member</span>
-              </div>
-            </div>
-
-            {/* Exit / Logout Logo Button */}
-            <button 
-              onClick={onLogout}
-              className="p-1.5 sm:p-2 text-gray-400 hover:text-red-400 bg-white/5 border border-white/10 hover:bg-red-500/10 rounded-xl transition-all"
-              title="Exit Workspace"
+          {/* Right Side: Clickable User Profile Avatar (Navigates to Profile) */}
+          <div className="flex items-center gap-2">
+            <div 
+              onClick={() => setActiveTab('profile')}
+              className="w-9 h-9 rounded-full bg-[#E85B48] border border-white/20 flex items-center justify-center font-black text-white text-sm shadow-md cursor-pointer hover:opacity-90 active:scale-95 transition-all"
+              title="Go to Profile"
             >
-              <LogOut size={16} className="sm:w-[18px] sm:h-[18px]" />
-            </button>
-
+              {healthData.name ? healthData.name.charAt(0).toUpperCase() : 'U'}
+            </div>
           </div>
 
         </header>
+
 
         {/* ========================================================================= */}
         {/* SECTION SELECTOR DROPDOWN / MODAL MENU */}

@@ -7,6 +7,7 @@ import { onAuthStateChanged, User } from 'firebase/auth';
 import { auth, isFirebaseConfigured, logoutUser } from './services/firebase';
 import { getUserHealthProfile, syncUserProfileDoc, saveUserHealthProfile } from './services/firestore';
 import { Capacitor } from '@capacitor/core';
+import AppWelcomeScreen from './components/AppWelcomeScreen';
 
 export default function App() {
   const [currentView, setCurrentView] = useState<'landing' | 'login' | 'metrics' | 'app'>('landing');
@@ -280,6 +281,15 @@ export default function App() {
     );
   }
 
+  if (Capacitor.isNativePlatform()) {
+    return (
+      <AppWelcomeScreen 
+        onGetStarted={() => handleOpenAuth('signin')}
+        onSignIn={() => handleOpenAuth('signin')}
+      />
+    );
+  }
+
   return (
     <LandingPage 
       onOpenAuth={handleOpenAuth} 
@@ -289,6 +299,7 @@ export default function App() {
     />
   );
 }
+
 
 
 
